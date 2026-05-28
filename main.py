@@ -1,9 +1,9 @@
 import socket
 import threading
-
+from resp import decodeOne
 
 HOST = '127.0.0.1'  #localhost
-PORT = 6379
+PORT = 7379
 
 def handle_client(client_conn, addr):
     print("Connected by", addr)
@@ -15,7 +15,9 @@ def handle_client(client_conn, addr):
         if not message:
             break
 
-        client_conn.sendall(message)
+        data = decodeOne(message)
+        print(f"{addr}:data {data}")
+        client_conn.sendall(data.encode())
 
     client_conn.close()
     print("Disconnected by", addr)
